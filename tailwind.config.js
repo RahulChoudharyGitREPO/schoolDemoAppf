@@ -33,6 +33,12 @@ module.exports = {
       fontFamily: {
         sans: ['var(--font-poppins)', 'system-ui', 'sans-serif'],
       },
+      keyframes: {
+        scaleIn: {
+          '0%': { transform: 'scale(0.9)', opacity: '0' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
+        },
+      },
     },
   },
   plugins: [],

@@ -17,7 +17,7 @@ export default function ContactSection() {
     message: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [showToast, setShowToast] = useState(false);
+  const [showModal, setShowModal] = useState(false);
 
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
@@ -42,46 +42,40 @@ export default function ContactSection() {
     e.preventDefault();
     if (!validate()) return;
 
-    // Show success toast
-    setShowToast(true);
+    // Show success modal
+    setShowModal(true);
     setFormData({ parentName: "", phone: "", childClass: "", message: "" });
     setErrors({});
-
-    setTimeout(() => setShowToast(false), 4000);
   };
 
   return (
     <section id="contact" className="py-20 md:py-28 bg-slate-50">
-      {/* Success Toast */}
-      <div
-        className={`fixed top-24 right-6 z-[60] transition-all duration-500 ${
-          showToast
-            ? "opacity-100 translate-x-0"
-            : "opacity-0 translate-x-full pointer-events-none"
-        }`}
-      >
-        <div className="bg-white rounded-2xl shadow-2xl border border-emerald-200 p-4 flex items-start gap-3 max-w-sm">
-          <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center shrink-0">
-            <svg className="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <div>
-            <p className="font-semibold text-slate-800 text-sm">Inquiry Submitted!</p>
-            <p className="text-slate-500 text-xs mt-0.5">
-              Thank you! We&apos;ll contact you within 24 hours.
+      {/* Success Modal */}
+      {showModal && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+          <div
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowModal(false)}
+          />
+          <div className="relative bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center animate-[scaleIn_0.3s_ease-out]">
+            <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-8 h-8 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 className="text-xl font-bold text-slate-800 mb-2">Inquiry Submitted!</h3>
+            <p className="text-slate-500 text-sm mb-6">
+              Thank you for reaching out! We&apos;ll contact you within 24 hours.
             </p>
+            <button
+              onClick={() => setShowModal(false)}
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-8 py-3 rounded-xl transition-all duration-300 text-sm"
+            >
+              Done
+            </button>
           </div>
-          <button
-            onClick={() => setShowToast(false)}
-            className="text-slate-400 hover:text-slate-600 shrink-0"
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
         </div>
-      </div>
+      )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}

@@ -194,11 +194,7 @@ export default function Navbar() {
               >
                 <a
                   href={link.href}
-                  className={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                    activeSection && link.href.includes(activeSection)
-                      ? "text-accent-500 bg-accent-50"
-                      : "text-slate-600 hover:text-primary-500 hover:bg-primary-50"
-                  }`}
+                  className="flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors text-slate-600 hover:text-primary-500 hover:bg-primary-50"
                 >
                   {link.name}
                   {link.dropdown && (
