@@ -15,7 +15,7 @@ export default function AnnouncementBar() {
   if (dismissed) return null;
 
   return (
-    <div className="fixed top-[calc(theme(spacing.16)+28px)] md:top-[calc(theme(spacing.20)+28px)] left-0 right-0 z-40 bg-accent-500 text-black overflow-hidden">
+    <div className="fixed top-16 md:top-[calc(theme(spacing.20)+28px)] left-0 right-0 z-40 bg-accent-500 text-black overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 flex items-center">
         {/* Scrolling text */}
         <div className="flex-1 overflow-hidden py-2">
