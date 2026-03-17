@@ -22,6 +22,40 @@
   --color-accent-500: #f59e0b;
   --color-accent-600: #d97706;
   --color-accent-700: #b45309;
+
+  /* Claim emerald so it becomes overridable */
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+}
+
+/* ===== Bold Theme Override - Deep Teal & Warm Gold ===== */
+[data-theme="bold"] {
+  --color-primary-50: #f0fdfa;
+  --color-primary-100: #ccfbf1;
+  --color-primary-200: #99f6e4;
+  --color-primary-300: #5eead4;
+  --color-primary-400: #2dd4bf;
+  --color-primary-500: #0f766e;
+  --color-primary-600: #0d6660;
+  --color-primary-700: #0a5550;
+  --color-primary-800: #083f3c;
+  --color-primary-900: #052e2b;
+
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #f59e0b;
+  --color-accent-500: #d4a853;
+  --color-accent-600: #b8860b;
+  --color-accent-700: #92400e;
+
+  --color-emerald-400: #d4a853;
+  --color-emerald-500: #b8860b;
+  --color-emerald-600: #996f0a;
+  --color-emerald-700: #7a5808;
 }
 
 html {

@@ -1,0 +1,38 @@
+"use client";
+
+import { useState } from "react";
+
+const announcements = [
+  "Admission going on in classes Nursery to IX and XI — Apply Now!",
+  "Scheduled PT / Pre-Board Exam Date Sheet available — Check Downloads",
+  "Congratulations to our Class X & XII Board Toppers 2024-25!",
+  "Annual Day Celebration coming soon — Stay tuned for updates",
+];
+
+export default function BoldAnnouncementBar() {
+  const [dismissed, setDismissed] = useState(false);
+
+  if (dismissed) return null;
+
+  return (
+    <div className="fixed top-16 md:top-[calc(theme(spacing.20)+28px)] left-0 right-0 z-40 bg-[#0f766e] text-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 flex items-center">
+        <div className="flex-1 overflow-hidden py-2">
+          <div className="animate-marquee whitespace-nowrap flex items-center gap-12 hover:[animation-play-state:paused]">
+            {[...announcements, ...announcements].map((text, i) => (
+              <span key={i} className="inline-flex items-center gap-3 text-sm font-medium tracking-wide">
+                <span className="w-1 h-1 bg-[#d4a853] rounded-full shrink-0" />
+                {text}
+              </span>
+            ))}
+          </div>
+        </div>
+        <button onClick={() => setDismissed(true)} className="shrink-0 ml-3 p-1 hover:bg-white/10 transition-colors" aria-label="Dismiss">
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  );
+}
